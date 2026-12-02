@@ -33,12 +33,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       RUSTUP_TOOLCHAIN: 1.100.0
-      CARGO_TARGET_DIR: ${{ runner.temp }}/zmem-registry-target
       PROJECT_Z_TOOLS: ${{ github.workspace }}/project-z-tools
       RELEASE_TAG: ${{ inputs.tag }}
       RECEIPTS_URL: ${{ inputs.receipts_url }}
       RECEIPTS_SHA256: ${{ inputs.receipts_sha256 }}
     steps:
+      - name: Configure the Cargo target directory
+        run: |
+          printf 'CARGO_TARGET_DIR=%s\n' "$RUNNER_TEMP/zmem-registry-target" >> "$GITHUB_ENV"
       - name: Check out release automation
         uses: actions/checkout@v7
         with:
