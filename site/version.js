@@ -1,1 +1,1 @@
-window.ZMEM_VERSION = "0.4.6";
+window.ZMEM_VERSION = "0.4.7";
